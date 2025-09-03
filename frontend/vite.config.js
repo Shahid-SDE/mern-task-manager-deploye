@@ -4,10 +4,17 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [
-    
-    tailwindcss(),
-    react()
-  
-  ],
+  plugins: [tailwindcss(), react()],
+  define: {
+    'process.env': process.env
+  },
+  server: {
+    proxy: {
+      '/api': {
+        target: process.env.VITE_API_URL || 'http://localhost:8080',
+        changeOrigin: true,
+        secure: false,
+      }
+    }
+  }
 })

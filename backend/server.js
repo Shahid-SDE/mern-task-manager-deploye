@@ -7,11 +7,16 @@ import taskRoutes from "./routes/taskRoutes.js";
 dotenv.config();
 const app = express();
 
-// ✅ Enable CORS dynamically
+// Configure CORS for production and development
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || "*",
+    origin: [
+      process.env.FRONTEND_URL,
+      'http://localhost:5173', // Vite's default port
+      'http://localhost:3000'
+    ],
     methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
   })
 );
 
